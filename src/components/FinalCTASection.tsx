@@ -3,12 +3,10 @@
 import { motion } from "framer-motion";
 import { MessageCircle, Instagram, Sparkles, Calendar, Phone } from "lucide-react";
 import { BRAND_DATA } from "@/data/content";
+import { useBooking } from "@/context/BookingContext";
 
-interface FinalCTASectionProps {
-  onOpenBooking: (serviceName?: string) => void;
-}
-
-export function FinalCTASection({ onOpenBooking }: FinalCTASectionProps) {
+export function FinalCTASection() {
+  const { openBooking } = useBooking();
   return (
     <section id="contact" className="py-24 bg-espresso text-ivory relative overflow-hidden border-t border-gold/20">
       {/* Decorative Golden Ambient Glow */}
@@ -46,7 +44,7 @@ export function FinalCTASection({ onOpenBooking }: FinalCTASectionProps) {
           {/* Action Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-5">
             <button
-              onClick={() => onOpenBooking()}
+              onClick={() => openBooking()}
               className="w-full sm:w-auto px-8 py-4 bg-gold hover:bg-gold-bright text-white text-xs uppercase tracking-[0.25em] font-medium transition-all shadow-gold-glow flex items-center justify-center gap-3"
             >
               <Calendar className="w-4 h-4" />

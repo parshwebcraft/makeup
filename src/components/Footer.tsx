@@ -4,20 +4,19 @@ import Link from "next/link";
 import Image from "next/image";
 import { Instagram, MessageCircle, Phone, Mail, MapPin } from "lucide-react";
 import { BRAND_DATA } from "@/data/content";
+import { useBooking } from "@/context/BookingContext";
 
-interface FooterProps {
-  onOpenBooking: (serviceName?: string) => void;
-}
-
-export function Footer({ onOpenBooking }: FooterProps) {
+export function Footer() {
+  const { openBooking } = useBooking();
   const footerNavLinks = [
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
+    { name: "Services", href: "/services" },
     { name: "Bridal Makeup", href: "/services/bridal-makeup" },
     { name: "Party Makeup", href: "/services/party-makeup" },
     { name: "HD Makeup", href: "/services/hd-makeup" },
     { name: "Destination Weddings", href: "/services/destination-weddings" },
-    { name: "Packages", href: "#packages" },
+    { name: "Packages", href: "/#packages" },
     { name: "Portfolio", href: "/portfolio" },
     { name: "Reviews", href: "/reviews" },
     { name: "FAQ", href: "/faq" },
@@ -101,7 +100,7 @@ export function Footer({ onOpenBooking }: FooterProps) {
             </ul>
 
             <button
-              onClick={() => onOpenBooking()}
+              onClick={() => openBooking()}
               className="px-5 py-2.5 bg-gold text-white text-xs uppercase tracking-[0.2em] font-medium hover:bg-gold-bright transition-colors"
             >
               Book Appointment

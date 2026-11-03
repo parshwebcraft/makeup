@@ -3,12 +3,10 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { Plane, Calendar } from "lucide-react";
+import { useBooking } from "@/context/BookingContext";
 
-interface DestinationWeddingsProps {
-  onOpenBooking: (serviceName?: string) => void;
-}
-
-export function DestinationWeddings({ onOpenBooking }: DestinationWeddingsProps) {
+export function DestinationWeddings() {
+  const { openBooking } = useBooking();
   return (
     <section className="relative py-32 bg-espresso text-ivory overflow-hidden">
       {/* Background Image */}
@@ -46,7 +44,7 @@ export function DestinationWeddings({ onOpenBooking }: DestinationWeddingsProps)
           </p>
 
           <button
-            onClick={() => onOpenBooking("Destination Wedding Travel")}
+            onClick={() => openBooking("Destination Wedding Travel")}
             className="inline-flex items-center gap-3 px-8 py-4 bg-gold hover:bg-gold-bright text-white text-xs uppercase tracking-[0.25em] font-medium transition-all shadow-gold-glow"
           >
             <Calendar className="w-4 h-4" />

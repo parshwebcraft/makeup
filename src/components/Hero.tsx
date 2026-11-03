@@ -5,12 +5,10 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { MapPin, Award, ChevronDown, Calendar } from "lucide-react";
 import { HERO_DATA } from "@/data/content";
+import { useBooking } from "@/context/BookingContext";
 
-interface HeroProps {
-  onOpenBooking: (serviceName?: string) => void;
-}
-
-export function Hero({ onOpenBooking }: HeroProps) {
+export function Hero() {
+  const { openBooking } = useBooking();
   return (
     <section id="hero" className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-espresso text-ivory pt-20 pb-16">
       {/* Background Image with Clear Visibility & Soft Vignette */}
@@ -100,7 +98,7 @@ export function Hero({ onOpenBooking }: HeroProps) {
           className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
         >
           <button
-            onClick={() => onOpenBooking()}
+            onClick={() => openBooking()}
             className="w-full sm:w-auto px-8 py-4 bg-gold hover:bg-gold-bright text-white text-xs uppercase tracking-[0.25em] font-medium transition-all duration-300 shadow-gold-glow flex items-center justify-center gap-2 rounded-none"
           >
             <Calendar className="w-4 h-4" />

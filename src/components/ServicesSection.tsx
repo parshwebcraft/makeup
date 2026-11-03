@@ -4,12 +4,10 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Check } from "lucide-react";
 import { SERVICES } from "@/data/content";
+import { useBooking } from "@/context/BookingContext";
 
-interface ServicesSectionProps {
-  onOpenBooking: (serviceName?: string) => void;
-}
-
-export function ServicesSection({ onOpenBooking }: ServicesSectionProps) {
+export function ServicesSection() {
+  const { openBooking } = useBooking();
   return (
     <section id="services" className="py-24 bg-ivory-cream relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -22,9 +20,9 @@ export function ServicesSection({ onOpenBooking }: ServicesSectionProps) {
               Bespoke Artistry
             </span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-espresso font-light">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-espresso font-light">
             Makeup Services
-          </h2>
+          </h1>
           <div className="h-[1px] w-20 bg-gold mx-auto my-4" />
           <p className="text-sm sm:text-base text-espresso/70 font-light max-w-xl mx-auto">
             Tailored beauty experiences for Udaipur&apos;s royal weddings, high-glamour celebrations, and destination events worldwide.
@@ -82,7 +80,7 @@ export function ServicesSection({ onOpenBooking }: ServicesSectionProps) {
               {/* Bottom Action Button */}
               <div className="px-6 pb-6 pt-0">
                 <button
-                  onClick={() => onOpenBooking(service.title)}
+                  onClick={() => openBooking(service.title)}
                   className="w-full py-3 border border-espresso/20 group-hover:border-gold group-hover:bg-gold group-hover:text-white text-espresso text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300 flex items-center justify-center gap-2"
                 >
                   <span>Book This Service</span>

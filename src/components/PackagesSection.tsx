@@ -4,12 +4,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Sparkles, Check, Info, Calendar } from "lucide-react";
 import { SERVICES, TERMS_AND_CONDITIONS } from "@/data/content";
+import { useBooking } from "@/context/BookingContext";
 
-interface PackagesSectionProps {
-  onOpenBooking: (serviceName?: string) => void;
-}
-
-export function PackagesSection({ onOpenBooking }: PackagesSectionProps) {
+export function PackagesSection() {
+  const { openBooking } = useBooking();
   const [activeTab, setActiveTab] = useState<"bridal" | "party" | "pre-wedding">("bridal");
 
   const activeService = SERVICES.find((s) => s.id === activeTab) || SERVICES[0];
@@ -116,7 +114,7 @@ export function PackagesSection({ onOpenBooking }: PackagesSectionProps) {
 
                 <div>
                   <button
-                    onClick={() => onOpenBooking(`${pkg.name} (${pkg.price})`)}
+                    onClick={() => openBooking(`${pkg.name} (${pkg.price})`)}
                     className={`w-full py-3.5 text-xs uppercase tracking-[0.2em] font-medium transition-all flex items-center justify-center gap-2 ${
                       pkg.recommended
                         ? "bg-gold hover:bg-gold-bright text-white shadow-md"

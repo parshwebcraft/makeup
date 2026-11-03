@@ -3,6 +3,9 @@ import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SEO_CONFIG } from "@/config/seo";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { BookingProvider } from "@/context/BookingContext";
 
 const cormorant = Cormorant_Garamond({
   weight: ["300", "400", "500", "600", "700"],
@@ -124,7 +127,11 @@ export default function RootLayout({
       </head>
       <body className="antialiased bg-ivory text-espresso selection:bg-blush selection:text-espresso font-sans">
         <GoogleAnalytics />
-        {children}
+        <BookingProvider>
+          <Navbar />
+          {children}
+          <Footer />
+        </BookingProvider>
       </body>
     </html>
   );

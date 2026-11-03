@@ -3,19 +3,35 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, MessageCircle, Calendar } from "lucide-react";
 import { BRAND_DATA } from "@/data/content";
+import { useBooking } from "@/context/BookingContext";
 
-interface NavbarProps {
-  onOpenBooking: (serviceName?: string) => void;
-}
+const navLinks = [
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Services", href: "/services" },
+  { name: "Packages", href: "/#packages" },
+  { name: "Portfolio", href: "/portfolio" },
+  { name: "Reviews", href: "/reviews" },
+  { name: "Contact", href: "/support" },
+];
 
-export function Navbar({ onOpenBooking }: NavbarProps) {
-  const [isScrolled, setIsScrolled] = useState(false);
+export function Navbar() {
+  const { openBooking } = useBooking();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [isScrolled, setIsScrolled] = useState(!isHome);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    if (!isHome) {
+      setIsScrolled(true);
+      return;
+    }
+
     const handleScroll = () => {
       if (window.scrollY > 30) {
         setIsScrolled(true);
@@ -24,19 +40,10 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
       }
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: "Home", href: "#hero" },
-    { name: "About", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Packages", href: "#packages" },
-    { name: "Portfolio", href: "#portfolio" },
-    { name: "Reviews", href: "#reviews" },
-    { name: "Contact", href: "#contact" },
-  ];
+  }, [isHome]);
 
   return (
     <>
@@ -49,7 +56,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Logo with Image & Typography */}
-          <Link href="#hero" className="group flex items-center gap-3">
+          <Link href="/" className="group flex items-center gap-3">
             <div className="relative w-10 h-10 sm:w-11 sm:h-11 overflow-hidden rounded-full border border-gold/40 shadow-sm shrink-0 bg-espresso/30 p-0.5">
               <Image
                 src="/bblogo.png"
@@ -79,23 +86,26 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
 
           {/* Desktop Nav Links */}
           <nav className="hidden md:flex items-center space-x-7">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={`text-xs sm:text-sm tracking-widest uppercase transition-colors duration-300 hover:text-gold font-light ${
-                  isScrolled ? "text-espresso/80" : "text-white/90"
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.name}
+                  href={link.href}
+                  className={`text-xs sm:text-sm tracking-widest uppercase transition-colors duration-300 hover:text-gold font-light ${
+                    isActive ? "text-gold" : isScrolled ? "text-espresso/80" : "text-white/90"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right side CTA Button */}
           <div className="hidden md:flex items-center">
             <button
-              onClick={() => onOpenBooking()}
+              onClick={() => openBooking()}
               className={`px-5 py-2.5 text-xs uppercase tracking-[0.2em] font-medium border transition-all duration-300 rounded-none flex items-center gap-2 ${
                 isScrolled
                   ? "border-gold text-espresso hover:bg-gold hover:text-white"
@@ -193,7 +203,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    onOpenBooking();
+                    openBooking();
                   }}
                   className="w-full py-3 bg-gold text-white text-xs uppercase tracking-[0.2em] font-medium flex items-center justify-center gap-2 hover:bg-gold-muted transition-colors"
                 >
@@ -234,7 +244,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
           </div>
         </div>
         <button
-          onClick={() => onOpenBooking()}
+          onClick={() => openBooking()}
           className="bg-gold hover:bg-gold-bright text-white px-4 py-2 text-xs font-medium uppercase tracking-widest flex items-center gap-2 rounded-sm shadow-md active:scale-95 transition-all"
         >
           <Calendar className="w-3.5 h-3.5" />

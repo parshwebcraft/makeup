@@ -4,12 +4,10 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Sparkles, Calendar } from "lucide-react";
 import { PROCESS_STEPS } from "@/data/content";
+import { useBooking } from "@/context/BookingContext";
 
-interface BridalExperienceProps {
-  onOpenBooking: (serviceName?: string) => void;
-}
-
-export function BridalExperience({ onOpenBooking }: BridalExperienceProps) {
+export function BridalExperience() {
+  const { openBooking } = useBooking();
   return (
     <section className="py-24 bg-espresso text-ivory relative overflow-hidden">
       {/* Subtle gold glow accent */}
@@ -64,7 +62,7 @@ export function BridalExperience({ onOpenBooking }: BridalExperienceProps) {
             {/* Action CTA */}
             <div className="mt-10">
               <button
-                onClick={() => onOpenBooking("Bridal Makeup")}
+                onClick={() => openBooking("Bridal Makeup")}
                 className="inline-flex items-center gap-3 px-8 py-4 bg-gold hover:bg-gold-bright text-white text-xs uppercase tracking-[0.25em] font-medium transition-all shadow-gold-glow"
               >
                 <Calendar className="w-4 h-4" />
