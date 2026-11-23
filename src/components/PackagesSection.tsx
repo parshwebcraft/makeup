@@ -24,9 +24,9 @@ export function PackagesSection() {
               Official Rate Card
             </span>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl text-espresso font-light">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-espresso font-light">
             Service Packages & Rates
-          </h2>
+          </h1>
           <div className="h-[1px] w-20 bg-gold mx-auto my-4" />
           <p className="text-sm sm:text-base text-espresso/70 font-light max-w-xl mx-auto">
             Transparent pricing packages for brides, pre-wedding shoots, family siders, and guests.

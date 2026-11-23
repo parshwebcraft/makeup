@@ -8,9 +8,16 @@ interface JsonLdProps {
     description: string;
     image?: string;
   };
+  blogPostSchema?: {
+    headline: string;
+    description: string;
+    image?: string;
+    datePublished: string;
+    authorName: string;
+  };
 }
 
-export function JsonLd({ breadcrumbs, faqs, serviceSchema }: JsonLdProps) {
+export function JsonLd({ breadcrumbs, faqs, serviceSchema, blogPostSchema }: JsonLdProps) {
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
@@ -238,6 +245,27 @@ export function JsonLd({ breadcrumbs, faqs, serviceSchema }: JsonLdProps) {
     image: serviceSchema.image ? `${SEO_CONFIG.domain}${serviceSchema.image}` : `${SEO_CONFIG.domain}/bblogo.png`,
   } : null;
 
+  const currentBlogPostSchema = blogPostSchema ? {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: blogPostSchema.headline,
+    description: blogPostSchema.description,
+    image: blogPostSchema.image ? `${SEO_CONFIG.domain}${blogPostSchema.image}` : `${SEO_CONFIG.domain}/bblogo.png`,
+    datePublished: blogPostSchema.datePublished,
+    author: {
+      "@type": "Person",
+      name: blogPostSchema.authorName,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SEO_CONFIG.siteName,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SEO_CONFIG.domain}/bblogo.png`,
+      },
+    },
+  } : null;
+
   return (
     <>
       <script
@@ -268,6 +296,12 @@ export function JsonLd({ breadcrumbs, faqs, serviceSchema }: JsonLdProps) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(currentServiceSchema) }}
+        />
+      )}
+      {currentBlogPostSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(currentBlogPostSchema) }}
         />
       )}
     </>
