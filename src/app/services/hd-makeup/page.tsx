@@ -8,7 +8,7 @@ import { BRAND_DATA } from "@/data/content";
 export const metadata = generateMetadataObj({
   title: "HD Makeup Artist in Udaipur | Bright & Beauty",
   description:
-    "Professional HD makeup in Udaipur by Jiya Vadhwani for weddings, events, photography and special occasions.",
+    "Explore professional HD makeup services in Udaipur by Jiya Vadhwani. Discover camera-ready makeup looks for brides, receptions and special occasions.",
   path: "/services/hd-makeup",
   image: "/images/portfolio/img30.jpg",
 });
@@ -32,7 +32,7 @@ export default function HdMakeupPage() {
       <JsonLd
         breadcrumbs={[
           { name: "Home", item: "/" },
-          { name: "Services", item: "/#services" },
+          { name: "Services", item: "/services" },
           { name: "HD Makeup Artist Udaipur", item: "/services/hd-makeup" },
         ]}
         faqs={faqs}
@@ -63,7 +63,7 @@ export default function HdMakeupPage() {
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl text-espresso font-light leading-tight mb-4">
-              HD Makeup Artist in Udaipur
+              HD Makeup Artist in Udaipur for Bridal & Reception Looks
             </h1>
 
             <p className="text-base sm:text-lg text-espresso/80 font-light max-w-3xl leading-relaxed">

@@ -21,7 +21,7 @@ export function ServicesSection() {
             </span>
           </div>
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl text-espresso font-light">
-            Makeup Services
+            Professional Makeup Services in Udaipur for Every Occasion
           </h1>
           <div className="h-[1px] w-20 bg-gold mx-auto my-4" />
           <p className="text-sm sm:text-base text-espresso/70 font-light max-w-xl mx-auto">

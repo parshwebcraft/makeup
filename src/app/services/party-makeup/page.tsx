@@ -8,7 +8,7 @@ import { BRAND_DATA } from "@/data/content";
 export const metadata = generateMetadataObj({
   title: "Party Makeup Artist in Udaipur | Bright & Beauty",
   description:
-    "Professional party makeup in Udaipur by Bright & Beauty. Get a polished, personalized makeup look for parties, celebrations and special events.",
+    "Get party-ready with professional makeup by Bright & Beauty in Udaipur. Explore elegant looks for engagements, sangeet, cocktail parties and receptions.",
   path: "/services/party-makeup",
   image: "/images/portfolio/img1.jpg",
 });
@@ -32,7 +32,7 @@ export default function PartyMakeupPage() {
       <JsonLd
         breadcrumbs={[
           { name: "Home", item: "/" },
-          { name: "Services", item: "/#services" },
+          { name: "Services", item: "/services" },
           { name: "Party Makeup Artist Udaipur", item: "/services/party-makeup" },
         ]}
         faqs={faqs}
@@ -63,7 +63,7 @@ export default function PartyMakeupPage() {
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl text-espresso font-light leading-tight mb-4">
-              Party Makeup Artist in Udaipur
+              Professional Party Makeup Artist in Udaipur for Every Celebration
             </h1>
 
             <p className="text-base sm:text-lg text-espresso/80 font-light max-w-3xl leading-relaxed">

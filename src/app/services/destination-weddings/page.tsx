@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { BRAND_DATA } from "@/data/content";
 
 export const metadata = generateMetadataObj({
-  title: "Destination Wedding Makeup Artist | Udaipur & Rajasthan",
+  title: "Destination Wedding Makeup Artist in Udaipur",
   description:
-    "Destination wedding makeup by Bright & Beauty for brides and wedding celebrations in Udaipur, Rajasthan and destination wedding locations.",
+    "Planning a destination wedding in Udaipur? Explore bridal and wedding makeup services by Jiya Vadhwani for elegant celebrations and wedding functions.",
   path: "/services/destination-weddings",
   image: "/images/portfolio/img16.jpg",
 });
@@ -32,7 +32,7 @@ export default function DestinationWeddingsPage() {
       <JsonLd
         breadcrumbs={[
           { name: "Home", item: "/" },
-          { name: "Services", item: "/#services" },
+          { name: "Services", item: "/services" },
           { name: "Destination Wedding Makeup Artist", item: "/services/destination-weddings" },
         ]}
         faqs={faqs}
@@ -63,7 +63,7 @@ export default function DestinationWeddingsPage() {
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl text-espresso font-light leading-tight mb-4">
-              Destination Wedding Makeup Artist Rajasthan
+              Destination Wedding Makeup Artist in Udaipur & Rajasthan
             </h1>
 
             <p className="text-base sm:text-lg text-espresso/80 font-light max-w-3xl leading-relaxed">

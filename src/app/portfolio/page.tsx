@@ -5,9 +5,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
 
 export const metadata = generateMetadataObj({
-  title: "Makeup Portfolio | Bright & Beauty by Jiya Vadhwani",
+  title: "Makeup Artist Portfolio in Udaipur | Jiya Vadhwani",
   description:
-    "Explore bridal, party, HD and destination wedding makeup looks by Bright & Beauty makeup artist Jiya Vadhwani.",
+    "Explore Jiya Vadhwani's makeup portfolio featuring bridal transformations, party makeup, HD looks and elegant wedding makeup styles in Udaipur.",
   path: "/portfolio",
   image: "/images/instagram/ig2.jpg",
 });
@@ -41,7 +41,7 @@ export default function PortfolioPage() {
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl text-espresso font-light leading-tight mb-4">
-              Signature Makeup Portfolio
+              Makeup Artist Portfolio in Udaipur - Jiya Vadhwani
             </h1>
 
             <p className="text-base text-espresso/80 font-light leading-relaxed">

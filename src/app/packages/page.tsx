@@ -5,9 +5,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { PackagesSection } from "@/components/PackagesSection";
 
 export const metadata = generateMetadataObj({
-  title: "Makeup Packages & Pricing in Udaipur | Bright & Beauty",
+  title: "Makeup Packages & Prices in Udaipur | Bright & Beauty",
   description:
-    "Transparent bridal, family & guest, and pre-wedding shoot makeup package pricing by Bright & Beauty by Jiya Vadhwani, a makeup artist in Udaipur.",
+    "Explore makeup packages and pricing by Bright & Beauty in Udaipur. View bridal, HD bridal, family, guest and pre-wedding makeup options and booking details.",
   path: "/packages",
   image: "/images/instagram/ig2.jpg",
 });

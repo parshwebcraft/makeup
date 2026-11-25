@@ -5,9 +5,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 
 export const metadata = generateMetadataObj({
-  title: "Reviews | Bright & Beauty by Jiya Vadhwani",
+  title: "Client Reviews | Bright & Beauty Udaipur",
   description:
-    "Read client experiences and makeup reviews for Bright & Beauty by Jiya Vadhwani, a makeup artist in Udaipur.",
+    "Read client experiences and testimonials about Bright & Beauty by Jiya Vadhwani. Discover what clients say about their makeup and bridal experiences.",
   path: "/reviews",
   image: "/images/instagram/ig2.jpg",
 });
@@ -41,7 +41,7 @@ export default function ReviewsPage() {
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl text-espresso font-light leading-tight mb-4">
-              Client Reviews & Stories
+              Client Reviews & Bridal Makeup Experiences in Udaipur
             </h1>
 
             <p className="text-base text-espresso/80 font-light leading-relaxed">

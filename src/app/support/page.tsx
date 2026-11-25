@@ -5,9 +5,9 @@ import { generateMetadataObj } from "@/config/seo";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata = generateMetadataObj({
-  title: "Contact Bright & Beauty | Makeup Artist in Udaipur",
+  title: "Contact Makeup Artist | Bright & Beauty Udaipur",
   description:
-    "Contact Bright & Beauty by Jiya Vadhwani for bridal, party, HD and destination wedding makeup bookings in Udaipur.",
+    "Contact Bright & Beauty by Jiya Vadhwani for bridal, party and HD makeup bookings in Udaipur. Enquire about availability, packages and appointments.",
   path: "/support",
 });
 
@@ -36,7 +36,7 @@ export default function SupportPage() {
             <Headphones className="w-5 h-5 text-gold" />
             <span className="text-xs uppercase tracking-[0.25em] text-gold font-medium">Client Assistance</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-5xl text-espresso font-light">Contact Bright & Beauty</h1>
+          <h1 className="font-serif text-3xl sm:text-5xl text-espresso font-light">Contact Jiya Vadhwani - Makeup Artist in Udaipur</h1>
           <p className="text-xs text-espresso/60 font-light mt-2">We are here to assist with your wedding & event bookings.</p>
         </div>
 

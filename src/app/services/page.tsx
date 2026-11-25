@@ -7,7 +7,7 @@ import { ServicesSection } from "@/components/ServicesSection";
 export const metadata = generateMetadataObj({
   title: "Makeup Services in Udaipur | Bright & Beauty",
   description:
-    "Explore bridal, party, HD and destination wedding makeup services by Bright & Beauty by Jiya Vadhwani, a professional makeup artist in Udaipur.",
+    "Explore professional makeup services by Bright & Beauty in Udaipur, including bridal, party, HD and destination wedding makeup for every occasion.",
   path: "/services",
   image: "/images/instagram/ig2.jpg",
 });

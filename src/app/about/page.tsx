@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { BRAND_DATA, ABOUT_DATA } from "@/data/content";
 
 export const metadata = generateMetadataObj({
-  title: "About Jiya Vadhwani | Makeup Artist in Udaipur",
+  title: "About Jiya Vadhwani | Bright & Beauty Udaipur",
   description:
-    "Meet Jiya Vadhwani, a certified makeup artist in Udaipur creating elegant bridal, party, HD and destination wedding makeup looks.",
+    "Get to know Jiya Vadhwani, the makeup artist behind Bright & Beauty. Explore her professional background, makeup expertise and approach to beauty.",
   path: "/about",
   image: "/images/about/jiya3.jpeg",
 });
@@ -42,7 +42,7 @@ export default function AboutPage() {
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl text-espresso font-light leading-tight mb-4">
-              About Jiya Vadhwani
+              Meet Jiya Vadhwani - Professional Makeup Artist in Udaipur
             </h1>
 
             <p className="text-base sm:text-lg text-espresso/80 font-light max-w-3xl leading-relaxed">

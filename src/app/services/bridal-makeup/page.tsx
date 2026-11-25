@@ -6,9 +6,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { BRAND_DATA } from "@/data/content";
 
 export const metadata = generateMetadataObj({
-  title: "Bridal Makeup Artist in Udaipur | Bright & Beauty",
+  title: "Bridal Makeup Artist in Udaipur | Jiya Vadhwani",
   description:
-    "Looking for a bridal makeup artist in Udaipur? Bright & Beauty by Jiya Vadhwani offers elegant bridal makeup for weddings and special occasions.",
+    "Looking for a bridal makeup artist in Udaipur? Explore Jiya Vadhwani's bridal makeup packages, HD looks and personalized wedding makeup services.",
   path: "/services/bridal-makeup",
   image: "/images/instagram/ig2.jpg",
 });
@@ -37,7 +37,7 @@ export default function BridalMakeupPage() {
       <JsonLd
         breadcrumbs={[
           { name: "Home", item: "/" },
-          { name: "Services", item: "/#services" },
+          { name: "Services", item: "/services" },
           { name: "Bridal Makeup Artist Udaipur", item: "/services/bridal-makeup" },
         ]}
         faqs={faqs}
@@ -70,7 +70,7 @@ export default function BridalMakeupPage() {
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl text-espresso font-light leading-tight mb-4">
-              Bridal Makeup Artist in Udaipur
+              Best Bridal Makeup Artist in Udaipur for Your Dream Wedding
             </h1>
 
             <p className="text-base sm:text-lg text-espresso/80 font-light max-w-3xl leading-relaxed">
