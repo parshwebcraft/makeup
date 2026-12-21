@@ -31,24 +31,6 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: SEO_CONFIG.defaultTitle,
   description: SEO_CONFIG.defaultDescription,
-  keywords: [
-    "makeup artist in Udaipur",
-    "bridal makeup artist in Udaipur",
-    "bridal makeup Udaipur",
-    "makeup artist Udaipur",
-    "best makeup artist in Udaipur",
-    "professional makeup artist Udaipur",
-    "HD makeup artist Udaipur",
-    "HD makeup Udaipur",
-    "party makeup artist Udaipur",
-    "party makeup Udaipur",
-    "destination wedding makeup artist",
-    "destination wedding makeup Udaipur",
-    "bridal makeup artist Rajasthan",
-    "Jiya Vadhwani makeup artist",
-    "Certified MUA Samaira Sandhu",
-    "Bright & Beauty Udaipur",
-  ],
   authors: [{ name: SEO_CONFIG.artistName }],
   creator: SEO_CONFIG.brandName,
   publisher: SEO_CONFIG.brandName,
@@ -124,6 +106,18 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/bblogo.png" type="image/png" />
         <link rel="apple-touch-icon" href="/apple-icon.png" />
+        {/* Framer Motion entrance animations are server-rendered with inline
+            opacity:0 and rely on client JS to animate them visible. With JS
+            disabled there is no delay to wait out (unlike the CSS failsafe in
+            globals.css for the "script crashed" case), so reveal instantly. */}
+        <noscript>
+          <style>{`
+            [style*="opacity:0;"], [style="opacity:0"] {
+              opacity: 1 !important;
+              transform: none !important;
+            }
+          `}</style>
+        </noscript>
       </head>
       <body className="antialiased bg-ivory text-espresso selection:bg-blush selection:text-espresso font-sans">
         <GoogleAnalytics />

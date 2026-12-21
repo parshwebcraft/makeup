@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Sparkles, Star, Quote, MapPin } from "lucide-react";
+import { Sparkles, Star, Quote, MapPin, ArrowRight } from "lucide-react";
 import { TESTIMONIALS } from "@/data/content";
 
 export function TestimonialsSection() {
@@ -70,6 +71,16 @@ export function TestimonialsSection() {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        <div className="text-center mt-10">
+          <Link
+            href="/reviews"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-gold hover:text-espresso transition-colors"
+          >
+            <span>Read all bride reviews</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
       </div>
     </section>

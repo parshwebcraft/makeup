@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, MessageCircle, Calendar } from "lucide-react";
+import { Menu, X, MessageCircle, Calendar, ChevronDown } from "lucide-react";
 import { BRAND_DATA } from "@/data/content";
 import { useBooking } from "@/context/BookingContext";
 
@@ -19,6 +19,15 @@ const navLinks = [
   { name: "Reviews", href: "/reviews" },
   { name: "Contact", href: "/support" },
 ];
+
+const SERVICE_DROPDOWN_LINKS = [
+  { name: "Bridal Makeup", href: "/services/bridal-makeup" },
+  { name: "HD Makeup", href: "/services/hd-makeup" },
+  { name: "Party Makeup", href: "/services/party-makeup" },
+  { name: "Destination Wedding Makeup", href: "/services/destination-weddings" },
+];
+
+const BOOK_CTA_LABEL = "Book Your Date";
 
 export function Navbar() {
   const { openBooking } = useBooking();
@@ -89,14 +98,36 @@ export function Navbar() {
           <nav className="hidden md:flex items-center space-x-7">
             {navLinks.map((link) => {
               const isActive = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+              const linkClassName = `text-xs sm:text-sm tracking-widest uppercase transition-colors duration-300 hover:text-gold font-light ${
+                isActive ? "text-gold" : isScrolled ? "text-espresso/80" : "text-white/90"
+              }`;
+
+              if (link.name === "Services") {
+                return (
+                  <div key={link.name} className="relative group">
+                    <Link href={link.href} className={`${linkClassName} inline-flex items-center gap-1`}>
+                      {link.name}
+                      <ChevronDown className="w-3 h-3" />
+                    </Link>
+                    <div className="absolute left-0 top-full pt-3 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
+                      <div className="bg-ivory border border-champagne/40 shadow-luxury min-w-[240px] py-2">
+                        {SERVICE_DROPDOWN_LINKS.map((sub) => (
+                          <Link
+                            key={sub.href}
+                            href={sub.href}
+                            className="block px-5 py-2.5 text-xs uppercase tracking-widest text-espresso/80 hover:text-gold hover:bg-ivory-cream transition-colors"
+                          >
+                            {sub.name}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+
               return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`text-xs sm:text-sm tracking-widest uppercase transition-colors duration-300 hover:text-gold font-light ${
-                    isActive ? "text-gold" : isScrolled ? "text-espresso/80" : "text-white/90"
-                  }`}
-                >
+                <Link key={link.name} href={link.href} className={linkClassName}>
                   {link.name}
                 </Link>
               );
@@ -114,7 +145,7 @@ export function Navbar() {
               }`}
             >
               <Calendar className="w-3.5 h-3.5" />
-              <span>Book Your Date</span>
+              <span>{BOOK_CTA_LABEL}</span>
             </button>
           </div>
 
@@ -209,7 +240,7 @@ export function Navbar() {
                   className="w-full py-3 bg-gold text-white text-xs uppercase tracking-[0.2em] font-medium flex items-center justify-center gap-2 hover:bg-gold-muted transition-colors"
                 >
                   <Calendar className="w-4 h-4" />
-                  <span>Book Appointment</span>
+                  <span>{BOOK_CTA_LABEL}</span>
                 </button>
 
                 <a
@@ -228,8 +259,8 @@ export function Navbar() {
       </AnimatePresence>
 
       {/* Sticky Bottom Bar for Mobile Visitors */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-espresso text-ivory py-3 px-4 shadow-2xl border-t border-gold/30 flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-espresso text-ivory py-3 px-3 sm:px-4 shadow-2xl border-t border-gold/30 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <div className="relative w-7 h-7 overflow-hidden rounded-full border border-gold/40 shrink-0 bg-espresso/40">
             <Image
               src="/bblogo.png"
@@ -239,16 +270,16 @@ export function Navbar() {
               className="object-contain p-0.5"
             />
           </div>
-          <div className="flex flex-col">
-            <span className="text-xs font-serif tracking-wider text-champagne">BRIGHT & BEAUTY</span>
-            <span className="text-[10px] text-ivory/70 font-sans">Titardi, Udaipur</span>
+          <div className="hidden min-[400px]:flex flex-col min-w-0">
+            <span className="text-xs font-serif tracking-wider text-champagne truncate">BRIGHT & BEAUTY</span>
+            <span className="text-[10px] text-ivory/70 font-sans truncate">Titardi, Udaipur</span>
           </div>
         </div>
         <button
           onClick={() => openBooking()}
-          className="bg-gold hover:bg-gold-bright text-white px-4 py-2 text-xs font-medium uppercase tracking-widest flex items-center gap-2 rounded-sm shadow-md active:scale-95 transition-all"
+          className="shrink-0 whitespace-nowrap bg-gold hover:bg-gold-bright text-white px-3 sm:px-4 py-2 text-xs font-medium uppercase tracking-widest flex items-center gap-1.5 sm:gap-2 rounded-sm shadow-md active:scale-95 transition-all"
         >
-          <Calendar className="w-3.5 h-3.5" />
+          <Calendar className="w-3.5 h-3.5 shrink-0" />
           <span>Book Date</span>
         </button>
       </div>

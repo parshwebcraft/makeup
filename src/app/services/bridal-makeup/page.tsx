@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Check, Sparkles, Calendar, ShieldCheck, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Sparkles, Calendar, ShieldCheck, MapPin, Star, Quote, ChevronRight } from "lucide-react";
 import { generateMetadataObj } from "@/config/seo";
 import { JsonLd } from "@/components/JsonLd";
-import { BRAND_DATA } from "@/data/content";
+import { BRAND_DATA, TESTIMONIALS } from "@/data/content";
 
 export const metadata = generateMetadataObj({
   title: "Bridal Makeup Artist in Udaipur | Jiya Vadhwani",
@@ -30,7 +30,23 @@ export default function BridalMakeupPage() {
       answer:
         "Our Basic Bridal Package starts at ₹10,000, while our premium HD Bridal Package is priced at ₹15,000, which includes full camera-ready finishing, hair styling, extensions, accessories, and lehenga draping.",
     },
+    {
+      question: "Do you travel for weddings outside Udaipur?",
+      answer: "Yes. We offer destination wedding makeup anywhere in India and abroad.",
+    },
+    {
+      question: "What is the difference between the Basic and HD Bridal Package?",
+      answer:
+        "The HD package adds premium international products and an HD camera-ready finish. Both include hair styling, extensions, accessories and draping.",
+    },
+    {
+      question: "What is your booking and advance payment policy?",
+      answer:
+        "A 20% advance confirms your date. The balance is due on the event day. See the full booking terms.",
+    },
   ];
+
+  const ananyaReview = TESTIMONIALS.find((t) => t.id === "1");
 
   return (
     <>
@@ -54,11 +70,26 @@ export default function BridalMakeupPage() {
           {/* Back Navigation */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-gold hover:text-espresso transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-gold hover:text-espresso transition-colors mb-4"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
           </Link>
+
+          {/* Visible Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <ol className="flex items-center flex-wrap gap-1.5 text-xs text-espresso/60 font-light">
+              <li className="flex items-center gap-1.5">
+                <Link href="/" className="hover:text-gold transition-colors">Home</Link>
+                <ChevronRight className="w-3 h-3 text-espresso/30" />
+              </li>
+              <li className="flex items-center gap-1.5">
+                <Link href="/services" className="hover:text-gold transition-colors">Services</Link>
+                <ChevronRight className="w-3 h-3 text-espresso/30" />
+              </li>
+              <li className="text-espresso/80">Bridal Makeup</li>
+            </ol>
+          </nav>
 
           {/* Hero Header */}
           <header className="border-b border-champagne/40 pb-8 mb-12">
@@ -70,11 +101,11 @@ export default function BridalMakeupPage() {
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl text-espresso font-light leading-tight mb-4">
-              Best Bridal Makeup Artist in Udaipur for Your Dream Wedding
+              Bridal Makeup Artist in Udaipur for Your Dream Wedding
             </h1>
 
             <p className="text-base sm:text-lg text-espresso/80 font-light max-w-3xl leading-relaxed">
-              Crafting timeless, camera-ready bridal looks for royal palace weddings across Udaipur, Lake Pichola, and Rajasthan. Certified MUA Jiya Vadhwani blends international techniques with traditional Indian wedding aesthetics.
+              Timeless, camera-ready bridal looks for palace weddings across Udaipur, Lake Pichola and Rajasthan. Certified MUA Jiya Vadhwani blends international techniques with traditional Indian wedding aesthetics.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 mt-6 text-xs text-gold-muted font-light">
@@ -87,6 +118,24 @@ export default function BridalMakeupPage() {
                 <ShieldCheck className="w-3.5 h-3.5 text-gold" />
                 <span>Certified MUA by Samaira Sandhu</span>
               </span>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 mt-8">
+              <a
+                href={`https://wa.me/${BRAND_DATA.whatsappNumber}?text=Hi%20Jiya%2C%20I%20found%20your%20Bridal%20Makeup%20page%20and%20would%20like%20to%20check%20availability%20for%20my%20wedding%20date.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-gold text-white text-xs uppercase tracking-[0.25em] font-medium hover:bg-gold-bright transition-all"
+              >
+                <Calendar className="w-4 h-4" />
+                <span>Check Bridal Availability</span>
+              </a>
+              <a
+                href="#packages"
+                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 border border-espresso/30 text-espresso text-xs uppercase tracking-[0.25em] font-medium hover:border-gold hover:text-gold transition-all"
+              >
+                <span>View Packages</span>
+              </a>
             </div>
           </header>
 
@@ -107,44 +156,48 @@ export default function BridalMakeupPage() {
 
             <div className="lg:col-span-6 space-y-6">
               <h2 className="font-serif text-2xl sm:text-3xl text-espresso font-normal">
-                Your Royal Bridal Experience
+                Your Bridal Experience
               </h2>
-              
+
               <p className="text-sm text-espresso/80 font-light leading-relaxed">
                 Every Indian bride deserves a look that reflects her individuality, enhances her natural facial structure, and remains flawless from the morning rituals until late-night pheras.
               </p>
 
               <p className="text-sm text-espresso/80 font-light leading-relaxed">
-                Jiya Vadhwani utilizes high-definition skin preparation, customized shade matching, and humidity-resistant products formulation specially suited for Rajasthan&apos;s climate and 4K/8K wedding videography.
+                Jiya&apos;s bridal makeup in Udaipur starts with a consultation about your outfit, jewellery, skin type and the lighting at your venue. Your look is planned around the real conditions of your wedding day, not a standard template. For brides who want maximum camera finish, see our{" "}
+                <Link href="/services/hd-makeup" className="text-gold underline decoration-gold/40 underline-offset-2 hover:text-espresso transition-colors">
+                  HD makeup in Udaipur
+                </Link>
+                .
               </p>
-
-              <div className="space-y-3 pt-2">
-                <div className="flex items-start gap-3">
-                  <Check className="w-4 h-4 text-gold shrink-0 mt-1" />
-                  <span className="text-xs sm:text-sm text-espresso/85 font-light">
-                    <strong>Exclusive International Brands:</strong> MAC, NARS, Charlotte Tilbury, Bobbi Brown & Huda Beauty.
-                  </span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Check className="w-4 h-4 text-gold shrink-0 mt-1" />
-                  <span className="text-xs sm:text-sm text-espresso/85 font-light">
-                    <strong>All-Inclusive Styling:</strong> Advanced hair styling, premium extensions, hair accessories & saree/lehenga draping.
-                  </span>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Check className="w-4 h-4 text-gold shrink-0 mt-1" />
-                  <span className="text-xs sm:text-sm text-espresso/85 font-light">
-                    <strong>Zero Flashback HD Finish:</strong> Specialized application preventing ghosting under heavy camera strobe lights.
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
 
+          {/* What's Included */}
+          <section className="mb-16">
+            <h2 className="font-serif text-2xl sm:text-3xl text-espresso font-normal mb-6">
+              What&apos;s Included in Every Bridal Package
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 bg-ivory-cream border border-champagne/40 p-8">
+              {[
+                "Customized skin preparation and shade matching",
+                "International products: MAC, NARS, Charlotte Tilbury, Bobbi Brown, Huda Beauty",
+                "Advanced hair styling, extensions and accessories",
+                "Complete saree or lehenga draping",
+                "Humidity-resistant, long-wear formulation for Rajasthan weather",
+              ].map((item) => (
+                <div key={item} className="flex items-start gap-3">
+                  <Check className="w-4 h-4 text-gold shrink-0 mt-1" />
+                  <span className="text-xs sm:text-sm text-espresso/85 font-light">{item}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
           {/* Official Bridal Packages Table / Cards */}
-          <section className="bg-ivory-cream border border-gold/30 p-8 mb-16 shadow-luxury">
+          <section id="packages" className="bg-ivory-cream border border-gold/30 p-8 mb-6 shadow-luxury scroll-mt-24">
             <h2 className="font-serif text-2xl sm:text-3xl text-espresso font-normal mb-6 text-center">
-              Official Bridal Packages & Rates
+              Bridal Makeup Packages &amp; Rates in Udaipur
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -196,6 +249,70 @@ export default function BridalMakeupPage() {
             </div>
           </section>
 
+          <p className="text-xs sm:text-sm text-espresso/70 font-light mb-16 px-1">
+            Looking for makeup for your family or guests? See{" "}
+            <Link href="/packages" className="text-gold underline decoration-gold/40 underline-offset-2 hover:text-espresso transition-colors">
+              family and guest makeup rates
+            </Link>
+            . Want to know what &ldquo;HD&rdquo; means? Read about{" "}
+            <Link href="/services/hd-makeup" className="text-gold underline decoration-gold/40 underline-offset-2 hover:text-espresso transition-colors">
+              HD makeup in Udaipur
+            </Link>
+            .
+          </p>
+
+          {/* Palace & Lake Weddings */}
+          <section className="mb-16">
+            <h2 className="font-serif text-2xl sm:text-3xl text-espresso font-normal mb-6">
+              Bridal Makeup for Udaipur&apos;s Palace &amp; Lake Weddings
+            </h2>
+            <div className="space-y-4 text-sm text-espresso/80 font-light leading-relaxed">
+              <p>
+                Udaipur weddings often mean long days, outdoor ceremonies, heat and close-up photography. Jiya has done bridal makeup for weddings at venues including Jagmandir Island Palace, The Leela Palace and Oberoi Udaivilas.
+              </p>
+              <p>
+                Travelling outside the city? We also offer{" "}
+                <Link href="/services/destination-weddings" className="text-gold underline decoration-gold/40 underline-offset-2 hover:text-espresso transition-colors">
+                  destination wedding makeup
+                </Link>{" "}
+                across Rajasthan and beyond.
+              </p>
+            </div>
+          </section>
+
+          {/* What Brides Say */}
+          {ananyaReview && (
+            <section className="mb-16">
+              <h2 className="font-serif text-2xl sm:text-3xl text-espresso font-normal mb-6">
+                What Brides Say
+              </h2>
+              <div className="bg-ivory-cream border border-champagne/40 p-8 relative">
+                <Quote className="w-10 h-10 text-champagne/40 absolute top-6 right-6" />
+                <div className="flex items-center gap-1 mb-4 text-gold">
+                  {[...Array(ananyaReview.rating)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-gold" />
+                  ))}
+                </div>
+                <p className="text-sm sm:text-base text-espresso/80 font-serif italic leading-relaxed mb-4">
+                  &ldquo;{ananyaReview.quote}&rdquo;
+                </p>
+                <p className="font-serif text-lg text-espresso font-normal">
+                  {ananyaReview.brideName}, <span className="font-sans text-xs text-espresso/60 font-light">{ananyaReview.venue}</span>
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-6 mt-5 text-xs uppercase tracking-[0.2em] font-medium">
+                <Link href="/reviews" className="inline-flex items-center gap-2 text-gold hover:text-espresso transition-colors">
+                  <span>Read all reviews</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link href="/portfolio" className="inline-flex items-center gap-2 text-gold hover:text-espresso transition-colors">
+                  <span>See bridal portfolio</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </section>
+          )}
+
           {/* Bridal FAQs */}
           <section className="mb-16">
             <h2 className="font-serif text-2xl sm:text-3xl text-espresso font-normal mb-6">
@@ -205,7 +322,19 @@ export default function BridalMakeupPage() {
               {faqs.map((faq, i) => (
                 <div key={i} className="border border-champagne/40 p-6 bg-ivory-cream">
                   <h3 className="font-serif text-lg text-espresso font-normal mb-2">{faq.question}</h3>
-                  <p className="text-xs sm:text-sm text-espresso/75 font-light leading-relaxed">{faq.answer}</p>
+                  <p className="text-xs sm:text-sm text-espresso/75 font-light leading-relaxed">
+                    {faq.answer}{" "}
+                    {faq.question.startsWith("Do you travel") && (
+                      <Link href="/services/destination-weddings" className="text-gold underline decoration-gold/40 underline-offset-2 hover:text-espresso transition-colors">
+                        Explore destination wedding makeup.
+                      </Link>
+                    )}
+                    {faq.question.startsWith("What is your booking") && (
+                      <Link href="/packages" className="text-gold underline decoration-gold/40 underline-offset-2 hover:text-espresso transition-colors">
+                        See the full booking terms.
+                      </Link>
+                    )}
+                  </p>
                 </div>
               ))}
             </div>
@@ -223,11 +352,16 @@ export default function BridalMakeupPage() {
               href={`https://wa.me/${BRAND_DATA.whatsappNumber}?text=Hi%20Jiya%2C%20I%20found%20your%20Bridal%20Makeup%20page%20and%20would%20like%20to%20check%20availability%20for%20my%20wedding%20date.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-3.5 bg-gold text-white text-xs uppercase tracking-[0.25em] font-medium hover:bg-gold-bright transition-all"
+              className="inline-flex items-center gap-2 px-8 py-3.5 bg-gold text-white text-xs uppercase tracking-[0.25em] font-medium hover:bg-gold-bright transition-all mb-6"
             >
               <Calendar className="w-4 h-4" />
               <span>Check Bridal Availability</span>
             </a>
+            <div className="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-[0.2em] font-medium">
+              <Link href="/" className="text-champagne hover:text-gold transition-colors">Makeup Artist in Udaipur</Link>
+              <Link href="/services/hd-makeup" className="text-champagne hover:text-gold transition-colors">HD Makeup</Link>
+              <Link href="/services/party-makeup" className="text-champagne hover:text-gold transition-colors">Party Makeup</Link>
+            </div>
           </div>
         </div>
       </main>

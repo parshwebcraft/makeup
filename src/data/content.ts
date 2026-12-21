@@ -73,10 +73,10 @@ export const HERO_DATA = {
   titleLine2: "Luxury Makeup Artistry",
   subtitle: "Bring Out Your Inner Beauty with Empowering and Inspiring Makeup",
   servicesOverview:
-    "Create a bridal or occasion look that feels beautifully you. Bright & Beauty by Jiya Vadhwani is a professional makeup artist in Udaipur specializing in bridal makeup, HD makeup, party makeup and destination wedding makeup, with every look tailored to your features, skin tone, outfit and personal style.",
+    "Bright & Beauty by Jiya Vadhwani offers bridal, HD, party and destination wedding makeup in Udaipur. Every look is tailored to your features, skin tone, outfit and personal style.",
   location: "Titardi, Udaipur, Rajasthan",
-  ctaPrimary: "Book Your Appointment",
-  ctaSecondary: "View Bridal Looks",
+  ctaPrimary: "Book Your Date",
+  ctaSecondary: "See Bridal Makeup & Packages",
   heroImage: "/images/instagram/ig2.jpg",
 };
 

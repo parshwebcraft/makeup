@@ -10,7 +10,11 @@ export function PackagesSection() {
   const { openBooking } = useBooking();
   const [activeTab, setActiveTab] = useState<"bridal" | "party" | "pre-wedding">("bridal");
 
-  const activeService = SERVICES.find((s) => s.id === activeTab) || SERVICES[0];
+  const tabServices = {
+    bridal: SERVICES.find((s) => s.id === "bridal"),
+    party: SERVICES.find((s) => s.id === "party"),
+    "pre-wedding": SERVICES.find((s) => s.id === "pre-wedding"),
+  };
 
   return (
     <section id="packages" className="py-24 bg-ivory-cream relative border-t border-champagne/40">
@@ -69,66 +73,76 @@ export function PackagesSection() {
           </button>
         </div>
 
-        {/* Pricing Cards Grid */}
-        {activeService.packages && activeService.packages.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 items-stretch">
-            {activeService.packages.map((pkg, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className={`relative bg-ivory p-8 flex flex-col justify-between border shadow-luxury transition-all duration-300 ${
-                  pkg.recommended
-                    ? "border-gold ring-1 ring-gold/40 shadow-gold-glow"
-                    : "border-champagne/40 hover:border-gold/50"
-                }`}
-              >
-                {pkg.recommended && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold text-white text-[10px] uppercase tracking-[0.25em] font-medium px-4 py-1 shadow-sm">
-                    Most Popular
+        {/* Pricing Cards Grids (all 3 tabs rendered; inactive tabs are CSS-hidden, not unmounted) */}
+        {(Object.keys(tabServices) as Array<keyof typeof tabServices>).map((tabKey) => {
+          const service = tabServices[tabKey];
+          if (!service?.packages || service.packages.length === 0) return null;
+          const isActiveTab = activeTab === tabKey;
+
+          return (
+            <div
+              key={tabKey}
+              className={isActiveTab ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16 items-stretch" : "hidden"}
+              aria-hidden={!isActiveTab}
+            >
+              {service.packages.map((pkg, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: idx * 0.1 }}
+                  className={`relative bg-ivory p-8 flex flex-col justify-between border shadow-luxury transition-all duration-300 ${
+                    pkg.recommended
+                      ? "border-gold ring-1 ring-gold/40 shadow-gold-glow"
+                      : "border-champagne/40 hover:border-gold/50"
+                  }`}
+                >
+                  {pkg.recommended && (
+                    <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gold text-white text-[10px] uppercase tracking-[0.25em] font-medium px-4 py-1 shadow-sm">
+                      Most Popular
+                    </div>
+                  )}
+
+                  <div>
+                    <h3 className="font-serif text-2xl text-espresso font-normal mb-2">
+                      {pkg.name}
+                    </h3>
+
+                    <div className="flex items-baseline gap-1 my-4 pb-4 border-b border-champagne/30">
+                      <span className="font-serif text-3xl sm:text-4xl text-gold font-light">
+                        {pkg.price}
+                      </span>
+                      <span className="text-xs text-espresso/60 font-light">/ event</span>
+                    </div>
+
+                    <ul className="space-y-3 mb-8">
+                      {pkg.features.map((feat, fIdx) => (
+                        <li key={fIdx} className="flex items-start gap-2.5 text-xs text-espresso/80 font-light">
+                          <Check className="w-4 h-4 text-gold shrink-0 mt-0.5" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                )}
 
-                <div>
-                  <h3 className="font-serif text-2xl text-espresso font-normal mb-2">
-                    {pkg.name}
-                  </h3>
-
-                  <div className="flex items-baseline gap-1 my-4 pb-4 border-b border-champagne/30">
-                    <span className="font-serif text-3xl sm:text-4xl text-gold font-light">
-                      {pkg.price}
-                    </span>
-                    <span className="text-xs text-espresso/60 font-light">/ event</span>
+                  <div>
+                    <button
+                      onClick={() => openBooking(`${pkg.name} (${pkg.price})`)}
+                      className={`w-full py-3.5 text-xs uppercase tracking-[0.2em] font-medium transition-all flex items-center justify-center gap-2 ${
+                        pkg.recommended
+                          ? "bg-gold hover:bg-gold-bright text-white shadow-md"
+                          : "border border-espresso/30 hover:border-gold hover:bg-gold hover:text-white text-espresso"
+                      }`}
+                    >
+                      <Calendar className="w-4 h-4" />
+                      <span>Book {pkg.name}</span>
+                    </button>
                   </div>
-
-                  <ul className="space-y-3 mb-8">
-                    {pkg.features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-start gap-2.5 text-xs text-espresso/80 font-light">
-                        <Check className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <button
-                    onClick={() => openBooking(`${pkg.name} (${pkg.price})`)}
-                    className={`w-full py-3.5 text-xs uppercase tracking-[0.2em] font-medium transition-all flex items-center justify-center gap-2 ${
-                      pkg.recommended
-                        ? "bg-gold hover:bg-gold-bright text-white shadow-md"
-                        : "border border-espresso/30 hover:border-gold hover:bg-gold hover:text-white text-espresso"
-                    }`}
-                  >
-                    <Calendar className="w-4 h-4" />
-                    <span>Book {pkg.name}</span>
-                  </button>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        )}
+                </motion.div>
+              ))}
+            </div>
+          );
+        })}
 
         {/* Official Terms & Conditions Box */}
         <div className="bg-espresso text-ivory p-8 border border-gold/30 shadow-2xl">

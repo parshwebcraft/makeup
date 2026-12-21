@@ -66,3 +66,25 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Progressive-enhancement failsafe for Framer Motion entrance animations.
+   Those elements are server-rendered with an inline opacity:0 (and an
+   offset transform) and are expected to be animated to opacity:1 by
+   client-side JS shortly after mount. If that script never runs or
+   throws before finishing, this keyframe forces the element visible
+   after a delay well past any real entrance animation (longest observed
+   stagger + duration is under ~2.5s), so content never stays stuck
+   invisible. It is a no-op on the normal path: opacity is already 1 by
+   the time this fires. See also the <noscript> override in layout.tsx,
+   which covers JS fully disabled instantly instead of after this delay. */
+@keyframes motion-failsafe-reveal {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[style*="opacity:0;"],
+[style="opacity:0"] {
+  animation: motion-failsafe-reveal 0.01s linear 3.5s forwards;
+}

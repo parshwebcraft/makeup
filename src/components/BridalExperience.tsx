@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Sparkles, Calendar } from "lucide-react";
 import { PROCESS_STEPS } from "@/data/content";
@@ -37,7 +38,11 @@ export function BridalExperience() {
             </h2>
 
             <p className="text-sm sm:text-base text-ivory/70 font-light leading-relaxed mb-10">
-              We take pride in turning your bridal vision into a flawless reality through a structured, stress-free luxury consultation process.
+              We take pride in turning your bridal vision into a flawless reality through a structured, stress-free consultation process. See our{" "}
+              <Link href="/services/bridal-makeup" className="text-champagne underline decoration-gold/40 underline-offset-2 hover:text-gold transition-colors">
+                full bridal makeup packages in Udaipur
+              </Link>
+              .
             </p>
 
             {/* 3 Step Process List */}

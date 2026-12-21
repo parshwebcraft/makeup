@@ -1,6 +1,7 @@
 import { Hero } from "@/components/Hero";
 import { TrustStrip } from "@/components/TrustStrip";
 import { AboutSection } from "@/components/AboutSection";
+import { HomeServicesSection } from "@/components/HomeServicesSection";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
 import { BridalExperience } from "@/components/BridalExperience";
 import { WhyUsSection } from "@/components/WhyUsSection";
@@ -25,6 +26,7 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <AboutSection />
+      <HomeServicesSection />
       <PortfolioGallery />
       <BridalExperience />
       <WhyUsSection />

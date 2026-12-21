@@ -1,9 +1,9 @@
 export const SEO_CONFIG = {
   domain: "https://www.brightandbeautybyjiyavadhwani.com",
   siteName: "Bright & Beauty by Jiya Vadhwani",
-  defaultTitle: "Makeup Artist in Udaipur: Bridal Makeup Artist | Jiya Vadhwani",
+  defaultTitle: "Makeup Artist in Udaipur | Bridal, HD & Party | Jiya Vadhwani",
   defaultDescription:
-    "Jiya Vadhwani is a bridal makeup artist in Udaipur offering personalized bridal and occasion makeup services for a flawless, elegant look on your special day.",
+    "Bright & Beauty by Jiya Vadhwani is a certified makeup artist in Udaipur for bridal, HD, party and destination wedding makeup. Based in Titardi. Check your date.",
   artistName: "Jiya Vadhwani",
   brandName: "Bright & Beauty",
   logo: "/bblogo.png",
@@ -82,19 +82,6 @@ export function generateMetadataObj({
   return {
     title,
     description,
-    keywords: [
-      "makeup artist in Udaipur",
-      "bridal makeup artist in Udaipur",
-      "bridal makeup Udaipur",
-      "HD makeup artist Udaipur",
-      "party makeup Udaipur",
-      "destination wedding makeup Udaipur",
-      "Jiya Vadhwani Makeup Artist",
-      "Jiya Vadhwani MUA",
-      "Certified MUA by Samaira Sandhu",
-      "Bright & Beauty Udaipur",
-      "Bright and Beauty by Jiya Vadhwani",
-    ],
     metadataBase: new URL(SEO_CONFIG.domain),
     alternates: {
       canonical: url,

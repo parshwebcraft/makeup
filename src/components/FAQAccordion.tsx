@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import { motion } from "framer-motion";
 import { Plus, Minus, Sparkles, HelpCircle } from "lucide-react";
 import { FAQ_ITEMS } from "@/data/content";
 
@@ -48,8 +49,10 @@ export function FAQAccordion() {
                 className="border border-champagne/40 bg-ivory-cream shadow-sm"
               >
                 <button
+                  id={`faq-header-${item.id}`}
                   onClick={() => toggleFAQ(item.id)}
                   aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${item.id}`}
                   className="w-full p-6 text-left flex items-center justify-between gap-4 transition-colors hover:text-gold"
                 >
                   <span className="font-serif text-lg sm:text-xl text-espresso font-normal pr-2">
@@ -60,21 +63,31 @@ export function FAQAccordion() {
                   </div>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeInOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="px-6 pb-6 pt-0 border-t border-champagne/20 text-xs sm:text-sm text-espresso/75 font-light leading-relaxed">
-                        {item.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  id={`faq-panel-${item.id}`}
+                  role="region"
+                  aria-labelledby={`faq-header-${item.id}`}
+                  className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-6 pb-6 pt-0 border-t border-champagne/20 text-xs sm:text-sm text-espresso/75 font-light leading-relaxed">
+                      {item.answer}
+                      {item.id === "faq-1" && (
+                        <>
+                          {" "}
+                          <Link
+                            href="/services/bridal-makeup"
+                            className="text-gold underline decoration-gold/40 underline-offset-2 hover:text-espresso transition-colors"
+                          >
+                            See full bridal makeup details.
+                          </Link>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </motion.div>
             );
           })}
