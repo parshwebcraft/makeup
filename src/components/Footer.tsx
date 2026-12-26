@@ -12,10 +12,6 @@ export function Footer() {
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
     { name: "Services", href: "/services" },
-    { name: "Bridal Makeup", href: "/services/bridal-makeup" },
-    { name: "Party Makeup", href: "/services/party-makeup" },
-    { name: "HD Makeup", href: "/services/hd-makeup" },
-    { name: "Destination Weddings", href: "/services/destination-weddings" },
     { name: "Packages", href: "/packages" },
     { name: "Portfolio", href: "/portfolio" },
     { name: "Blog", href: "/blog" },
@@ -83,11 +79,11 @@ export function Footer() {
           </div>
 
           {/* Navigation Links */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <p className="text-xs uppercase tracking-[0.2em] font-medium text-gold mb-4">
               Quick Navigation
             </p>
-            <ul className="space-y-2 mb-6">
+            <ul className="space-y-2">
               {footerNavLinks.map((link) => (
                 <li key={link.name}>
                   <Link
@@ -99,13 +95,6 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-
-            <button
-              onClick={() => openBooking()}
-              className="px-5 py-2.5 bg-gold text-white text-xs uppercase tracking-[0.2em] font-medium hover:bg-gold-bright transition-colors"
-            >
-              Book Appointment
-            </button>
           </div>
 
           {/* Legal & Compliance Section */}
@@ -128,7 +117,7 @@ export function Footer() {
           </div>
 
           {/* Socials & Connect */}
-          <div className="md:col-span-2">
+          <div className="md:col-span-3">
             <p className="text-xs uppercase tracking-[0.2em] font-medium text-gold mb-4">
               Social Links
             </p>
@@ -152,9 +141,16 @@ export function Footer() {
                 <MessageCircle className="w-4 h-4" />
               </a>
             </div>
-            <p className="text-[11px] text-ivory/60 font-light leading-normal">
+            <p className="text-[11px] text-ivory/60 font-light leading-normal mb-6">
               Official Udaipur, Rajasthan Jurisdiction.
             </p>
+
+            <button
+              onClick={() => openBooking()}
+              className="px-5 py-2.5 bg-gold text-white text-xs uppercase tracking-[0.2em] font-medium hover:bg-gold-bright transition-colors"
+            >
+              Book Appointment
+            </button>
           </div>
         </div>
 
