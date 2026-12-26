@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +7,29 @@ import { generateMetadataObj } from "@/config/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { BLOG_POSTS } from "@/data/blog";
 import { BRAND_DATA } from "@/data/content";
+
+function renderParagraphWithLinks(text: string, links?: { text: string; href: string }[]) {
+  if (!links || links.length === 0) return text;
+
+  let remaining = text;
+  const nodes: ReactNode[] = [];
+  let key = 0;
+
+  for (const link of links) {
+    const index = remaining.indexOf(link.text);
+    if (index === -1) continue;
+    if (index > 0) nodes.push(remaining.slice(0, index));
+    nodes.push(
+      <Link key={key++} href={link.href} className="text-gold underline hover:text-espresso transition-colors">
+        {link.text}
+      </Link>
+    );
+    remaining = remaining.slice(index + link.text.length);
+  }
+  nodes.push(remaining);
+
+  return nodes;
+}
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -116,7 +140,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               }
               return (
                 <p key={idx} className="text-sm sm:text-base text-espresso/80 font-light leading-relaxed">
-                  {block.text}
+                  {renderParagraphWithLinks(block.text, block.links)}
                 </p>
               );
             })}
