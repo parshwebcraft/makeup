@@ -65,7 +65,7 @@ export default function BridalMakeupPage() {
         }}
       />
 
-      <main className="min-h-screen bg-ivory text-espresso py-16 px-4 sm:px-6 lg:px-8">
+      <main className="bg-ivory text-espresso py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           {/* Back Navigation */}
           <Link

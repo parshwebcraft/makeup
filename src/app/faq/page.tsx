@@ -76,7 +76,7 @@ export default function FaqPage() {
         faqs={aeoFaqs}
       />
 
-      <main className="min-h-screen bg-ivory text-espresso py-16 px-4 sm:px-6 lg:px-8">
+      <main className="bg-ivory text-espresso py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <Link
             href="/"
